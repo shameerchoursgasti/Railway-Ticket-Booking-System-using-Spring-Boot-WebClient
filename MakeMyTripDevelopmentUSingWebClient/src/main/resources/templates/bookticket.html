@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Ticket Booking</title>
+
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+	<div class="container mt-5">
+
+		<font color="green">
+			<p th:text="${msg}">
+
+			</p>
+
+		</font>
+
+		<h2 class="mb-4">Ticket Booking Form</h2>
+
+		<form th:action="@{/ticket}" th:object="${p}" method="post">
+
+			<table class="table table-bordered">
+
+				<tr>
+					<td>Name</td>
+					<td>
+						<input type="text" class="form-control" th:field="*{name}">
+					</td>
+				</tr>
+
+				<tr>
+					<td>Email</td>
+					<td>
+						<input type="email" class="form-control" th:field="*{email}">
+					</td>
+				</tr>
+
+				<tr>
+					<td>From</td>
+					<td>
+						<input type="text" class="form-control" th:field="*{from}">
+					</td>
+				</tr>
+
+				<tr>
+					<td>To</td>
+					<td>
+						<input type="text" class="form-control" th:field="*{to}">
+					</td>
+				</tr>
+
+				<tr>
+					<td>Date of Journey</td>
+					<td>
+						<input type="date" class="form-control" th:field="*{doj}">
+					</td>
+				</tr>
+
+				<tr>
+					<td>Train No</td>
+					<td>
+						<input type="text" class="form-control" th:field="*{trainno}">
+					</td>
+				</tr>
+
+				<tr>
+					<td colspan="/ticket" class="text-center">
+						<button type="submit" class="btn btn-primary">
+							Book Ticket
+						</button>
+					</td>
+				</tr>
+
+			</table>
+
+		</form>
+
+		<a href="/" class="btn btn-danger">View Tickets</a>
+
+	</div>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
